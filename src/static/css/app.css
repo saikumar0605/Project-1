@@ -1,0 +1,55 @@
+/* Document Processor — Custom styles
+   Tailwind CSS handles most styling via CDN.
+   This file contains only project-specific overrides. */
+
+/* ── Drop zone ──────────────────────────────────────────────────────────── */
+.drop-zone {
+    transition: border-color 0.2s, background-color 0.2s;
+}
+.drop-zone.dragging {
+    border-color: #6366f1;
+    background-color: #eef2ff;
+}
+
+/* ── Progress bar ─────────────────────────────────────────────────────────── */
+.progress-bar {
+    transition: width 0.5s ease-in-out;
+}
+
+/* ── Field table ─────────────────────────────────────────────────────────── */
+.field-table td {
+    padding: 0.5rem 0.75rem;
+    vertical-align: top;
+    border-bottom: 1px solid #f3f4f6;
+}
+.field-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* ── Confidence bar ──────────────────────────────────────────────────────── */
+.confidence-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: #e5e7eb;
+    overflow: hidden;
+}
+.confidence-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+/* ── Scrollable content panels ───────────────────────────────────────────── */
+.scroll-panel {
+    overflow-y: auto;
+    max-height: calc(100vh - 200px);
+}
+
+/* ── Toast ────────────────────────────────────────────────────────────────── */
+.toast-enter {
+    animation: slideIn 0.25s ease-out;
+}
+@keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}

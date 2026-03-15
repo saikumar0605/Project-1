@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: DocumentExtraction
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      UPLOAD_DIR: /app/uploads
+      DATA_DIR: /app/data
+    ports:
+      - "8045:8045"
+    volumes:
+      - upload_data:/app/uploads
+      - db_data:/app/data
+
+volumes:
+  upload_data:
+  db_data:
