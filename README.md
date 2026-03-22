@@ -115,7 +115,7 @@ src/
 ├── config.py              # Pydantic Settings (env vars)
 ├── schemas_registry.py    # Single source of truth for extraction schemas
 ├── auth.py                # Optional API key middleware
-├── worker.py              # Background task queue (arq/Redis optional)
+├── worker.py              # Background task processing
 ├── api/
 │   ├── documents.py       # Upload / list / delete endpoints
 │   ├── extract.py         # LLM extraction endpoints
@@ -161,7 +161,7 @@ tests/                     # Unit + integration tests
 | Database | SQLite + aiosqlite (async, WAL mode) |
 | PDF Parsing | PyMuPDF (text PDFs), Docling (DOCX) |
 | LLM | Groq — `llama-3.3-70b-versatile` |
-| Task Queue | arq + Redis (optional, falls back to in-process) |
+| Task Queue | Background tasks (in-process) |
 
 ---
 
